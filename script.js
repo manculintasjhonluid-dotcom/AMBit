@@ -262,7 +262,7 @@ if (offerForm) {
 }
 
 // Step 4C: Handle "I Need Help" Request Form Submission
-const requestForm = document.getElementById("requestHelpForm");
+const requestForm = document.getElementById("needHelpForm");
 if (requestForm) {
   requestForm.addEventListener("submit", function (e) {
     e.preventDefault();
