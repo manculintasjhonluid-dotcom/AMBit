@@ -17,7 +17,8 @@ const defaultSkills = [
     category: "Graphic Design",
     description: "Can help with Canva/Figma layouts, event posters, and wireframes.",
     availability: "Available This Week",
-    contact: "@alex.reyes"
+    contact: "@alex.reyes",
+    compensation: "₱150"
   },
   {
     id: "default-skill-2",
@@ -27,10 +28,10 @@ const defaultSkills = [
     category: "Programming",
     description: "Happy to help classmates debug front-end layouts and basic JS.",
     availability: "Available Now",
-    contact: "@jhonluid"
+    contact: "@jhonluid",
+    compensation: "Free"
   }
 ];
-
 function getSkills() {
   const saved = localStorage.getItem("ambit_skills");
   return saved ? JSON.parse(saved) : defaultSkills;
@@ -115,6 +116,7 @@ function renderSkills(skillsList) {
       <p class="skill-desc">${skill.description}</p>
       <div class="card-footer">
         <span class="availability">${skill.availability}</span>
+        <span class="comp-tag">${skill.compensation || "Free"}</span>
         <span class="contact-info">Contact: ${skill.contact}</span>
       </div>
     `;
@@ -212,7 +214,7 @@ function initBrowsePage() {
 
 initBrowsePage();
 
-// Step 4A: Form Field Validation Helper
+// Step 4A: Form Field Validation & Compensation Helpers
 function validateField(inputId, errorId, message) {
   const input = document.getElementById(inputId);
   const errorEl = document.getElementById(errorId);
@@ -228,6 +230,45 @@ function validateField(inputId, errorId, message) {
   return true;
 }
 
+function setupCompensationToggle(selectId, inputId, errorId) {
+  const selectEl = document.getElementById(selectId);
+  const inputEl = document.getElementById(inputId);
+  const errorEl = document.getElementById(errorId);
+  if (!selectEl || !inputEl) return;
+
+  selectEl.addEventListener("change", function () {
+    const isPaid = selectEl.value === "Paid";
+    inputEl.disabled = !isPaid;
+    if (!isPaid) {
+      inputEl.value = "";
+      inputEl.classList.remove("input-error");
+      errorEl.textContent = "";
+    }
+  });
+}
+
+function validateCompensation(selectId, inputId, errorId) {
+  const selectEl = document.getElementById(selectId);
+  const inputEl = document.getElementById(inputId);
+  const errorEl = document.getElementById(errorId);
+
+  if (selectEl.value === "Paid") {
+    const amount = Number(inputEl.value);
+    if (!inputEl.value.trim() || amount <= 0) {
+      inputEl.classList.add("input-error");
+      errorEl.textContent = "Please enter a valid amount greater than 0.";
+      return false;
+    }
+  }
+
+  inputEl.classList.remove("input-error");
+  errorEl.textContent = "";
+  return true;
+}
+
+setupCompensationToggle("skillCompensationType", "skillRate", "skillRateError");
+setupCompensationToggle("requestCompensationType", "requestBudget", "requestBudgetError");
+
 // Step 4B: Handle "Offer a Skill" Form Submission
 const offerForm = document.getElementById("offerSkillForm");
 if (offerForm) {
@@ -240,8 +281,12 @@ if (offerForm) {
     const v4 = validateField("skillDescription", "skillDescriptionError", "Description is required.");
     const v5 = validateField("skillAvailability", "skillAvailabilityError", "Please select availability.");
     const v6 = validateField("providerContact", "providerContactError", "Contact info is required.");
+    const v7 = validateCompensation("skillCompensationType", "skillRate", "skillRateError");
 
-    if (!v1 || !v2 || !v3 || !v4 || !v5 || !v6) return;
+    if (!v1 || !v2 || !v3 || !v4 || !v5 || !v6 || !v7) return;
+
+    const compType = document.getElementById("skillCompensationType").value;
+    const rateVal = document.getElementById("skillRate").value.trim();
 
     const skills = getSkills();
     skills.unshift({
@@ -252,11 +297,13 @@ if (offerForm) {
       category: document.getElementById("skillCategory").value,
       description: document.getElementById("skillDescription").value.trim(),
       availability: document.getElementById("skillAvailability").value,
-      contact: document.getElementById("providerContact").value.trim()
+      contact: document.getElementById("providerContact").value.trim(),
+      compensation: compType === "Paid" ? `₱${rateVal}` : "Free"
     });
 
     saveSkills(skills);
     offerForm.reset();
+    document.getElementById("skillRate").disabled = true;
     document.getElementById("offerSuccessMsg").textContent = "Skill profile posted! View it on Browse Skills.";
   });
 }
@@ -272,8 +319,12 @@ if (requestForm) {
     const r3 = validateField("requestCategory", "requestCategoryError", "Please select a category.");
     const r4 = validateField("requestDescription", "requestDescriptionError", "Description is required.");
     const r5 = validateField("seekerContact", "seekerContactError", "Contact info is required.");
+    const r6 = validateCompensation("requestCompensationType", "requestBudget", "requestBudgetError");
 
-    if (!r1 || !r2 || !r3 || !r4 || !r5) return;
+    if (!r1 || !r2 || !r3 || !r4 || !r5 || !r6) return;
+
+    const reqCompType = document.getElementById("requestCompensationType").value;
+    const reqBudgetVal = document.getElementById("requestBudget").value.trim();
 
     const requests = getRequests();
     requests.unshift({
@@ -283,11 +334,13 @@ if (requestForm) {
       seeker: document.getElementById("seekerName").value.trim(),
       category: document.getElementById("requestCategory").value,
       description: document.getElementById("requestDescription").value.trim(),
-      contact: document.getElementById("seekerContact").value.trim()
+      contact: document.getElementById("seekerContact").value.trim(),
+      compensation: reqCompType === "Paid" ? `₱${reqBudgetVal}` : "Free"
     });
 
     saveRequests(requests);
     requestForm.reset();
+    document.getElementById("requestBudget").disabled = true;
     document.getElementById("requestSuccessMsg").textContent = "Help request posted! View it on Browse Skills.";
   });
 }

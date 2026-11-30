@@ -80,6 +80,20 @@
             <small class="error-msg" id="providerContactError"></small>
           </div>
 
+<div class="form-group">
+            <label for="skillCompensationType">Compensation *</label>
+            <select id="skillCompensationType">
+              <option value="Free">Free / Volunteer</option>
+              <option value="Paid">Paid Rate (₱)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="skillRate">Rate Amount (₱)</label>
+            <input type="number" id="skillRate" min="1" placeholder="e.g., 150" disabled>
+            <small class="error-msg" id="skillRateError"></small>
+          </div>
+
           <div class="form-actions">
             <button type="submit" class="btn btn-primary">Post Skill Profile</button>
             <button type="reset" class="btn btn-secondary">Clear</button>
@@ -130,6 +144,20 @@
             <small class="error-msg" id="seekerContactError"></small>
           </div>
 
+   <div class="form-group">
+            <label for="requestCompensationType">Compensation Offer *</label>
+            <select id="requestCompensationType">
+              <option value="Free">Free / Volunteer Help</option>
+              <option value="Paid">Offering Budget (₱)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="requestBudget">Budget Amount (₱)</label>
+            <input type="number" id="requestBudget" min="1" placeholder="e.g., 100" disabled>
+            <small class="error-msg" id="requestBudgetError"></small>
+          </div>
+                 
           <div class="form-actions">
             <button type="submit" class="btn btn-primary">Submit Request</button>
             <button type="reset" class="btn btn-secondary">Clear</button>
