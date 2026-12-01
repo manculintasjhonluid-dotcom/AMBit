@@ -39,3 +39,11 @@ This document records how AI pair-programming was used to plan, structure, style
   * Updated `.category-card` in `style.css` with `background-size: cover`, `background-position: center`, `overflow: hidden`, and Flexbox bottom-alignment.
   * Applied `linear-gradient` overlays paired with exact case-sensitive `url("images/...")` paths so white text remains high-contrast over every photo.
 * **Key Takeaway:** Checking exact filename spelling and capitalization (such as `Programming.jpg` vs. lowercase files) prevents broken images when deploying to case-sensitive hosts like GitHub Pages.
+
+## Session 7: Free/Paid Compensation Feature & Card Updates (`profile.html`, `script.js`, `README.md`)
+* **Goal:** Allow students offering skills or posting "I Need Help" requests to choose between Free / Volunteer help or a Paid Rate / Budget (`₱`), validate the amount, and display it on browse cards.
+* **What I Did:** 
+  * Added **Compensation** dropdowns (`Free` vs. `Paid`) and disabled peso (`₱`) number inputs (`skillRate` and `requestBudget`) to both `offerSkillForm` and `needHelpForm` in `profile.html`.
+  * Built `setupCompensationToggle()` and `validateCompensation()` in `script.js` to dynamically unlock the amount box when `"Paid"` is selected and require a positive number greater than `0` before saving to `localStorage`.
+  * Updated `defaultSkills`, `defaultRequests`, `offerForm`, `requestForm`, `renderSkills()`, and `renderRequests()` so both skill offers and **"I Need Help"** requests store and display a `.comp-tag` (`"Free"` or `"₱..."`) on `browse.html`, and updated `README.md` with the new feature.
+* **Key Takeaway:** Keeping helper functions like `setupCompensationToggle()` in the top-level scope rather than nested inside another function ensures event listeners attach immediately on page load, and matching exact quotation syntax in Git (`git commit -m "..."`) avoids terminal continuation prompts.
