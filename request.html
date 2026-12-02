@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Help | AMBit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="logo-container">
+      <a href="index.html" class="logo">AMBit</a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse Skills</a>
+      <a href="offer.html">Offer a Skill</a>
+      <a href="request.html" class="active">Request Help</a>
+    </nav>
+  </header>
+
+  <main class="container form-page">
+    <section class="page-header page-header-request">
+      <h1>Request Help</h1>
+      <p>Tell the community what you need help with and let a classmate reach out.</p>
+    </section>
+
+    <section class="form-card form-card-request">
+        <h2>"I Need Help" Request Form</h2>
+        <form id="needHelpForm" novalidate>
+          <div class="form-group">
+            <label for="requestTitle">What do you need help with? *</label>
+            <input type="text" id="requestTitle" placeholder="e.g., Need a tutor for CSS Flexbox">
+            <small class="error-msg" id="requestTitleError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="seekerName">Your Name *</label>
+            <input type="text" id="seekerName" placeholder="Your name">
+            <small class="error-msg" id="seekerNameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="requestCategory">Skill Category *</label>
+            <select id="requestCategory">
+              <option value="">-- Select a Category --</option>
+              <option value="Programming">Programming</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="Writing">Writing</option>
+              <option value="Tutoring">Tutoring</option>
+              <option value="Photography">Photography</option>
+            </select>
+            <small class="error-msg" id="requestCategoryError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="requestDescription">Task Description *</label>
+            <textarea id="requestDescription" rows="4" placeholder="Explain the task or skill you want to learn..."></textarea>
+            <small class="error-msg" id="requestDescriptionError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="seekerContact">Your Contact Details *</label>
+            <input type="text" id="seekerContact" placeholder="e.g., @yourhandle or email">
+            <small class="error-msg" id="seekerContactError"></small>
+          </div>
+
+   <div class="form-group">
+            <label for="requestCompensationType">Compensation Offer *</label>
+            <select id="requestCompensationType">
+              <option value="Free">Free / Volunteer Help</option>
+              <option value="Paid">Offering Budget (₱)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="requestBudget">Budget Amount (₱)</label>
+            <input type="number" id="requestBudget" min="1" placeholder="e.g., 100" disabled>
+            <small class="error-msg" id="requestBudgetError"></small>
+          </div>
+                 
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+          <p id="requestSuccessMsg" class="success-msg"></p>
+        </form>
+      </section>
+
+      <p class="form-switch">Want to help others? <a href="offer.html">Offer a skill</a></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AMBit — IT23C Community Skill Exchange</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

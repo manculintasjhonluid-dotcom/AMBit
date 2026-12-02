@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer a Skill | AMBit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="logo-container">
+      <a href="index.html" class="logo">AMBit</a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse Skills</a>
+      <a href="offer.html" class="active">Offer a Skill</a>
+      <a href="request.html">Request Help</a>
+    </nav>
+  </header>
+
+  <main class="container form-page">
+    <section class="page-header">
+      <h1>Offer a Skill</h1>
+      <p>Create a skill profile so classmates can find you and ask for your help.</p>
+    </section>
+
+    <section class="form-card">
+        <h2>Offer a Skill (Provider Profile)</h2>
+        <form id="offerSkillForm" novalidate>
+          <div class="form-group">
+            <label for="skillTitle">Skill Title *</label>
+            <input type="text" id="skillTitle" placeholder="e.g., Basic Web Development">
+            <small class="error-msg" id="skillTitleError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="providerName">Provider Name *</label>
+            <input type="text" id="providerName" placeholder="Your full name or nickname">
+            <small class="error-msg" id="providerNameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="skillCategory">Category *</label>
+            <select id="skillCategory">
+              <option value="">-- Select a Category --</option>
+              <option value="Programming">Programming</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="Writing">Writing</option>
+              <option value="Tutoring">Tutoring</option>
+              <option value="Photography">Photography</option>
+            </select>
+            <small class="error-msg" id="skillCategoryError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="skillDescription">Description *</label>
+            <textarea id="skillDescription" rows="4" placeholder="Describe what you can help with..."></textarea>
+            <small class="error-msg" id="skillDescriptionError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="skillAvailability">Availability *</label>
+            <select id="skillAvailability">
+              <option value="">-- Select Availability --</option>
+              <option value="Available Now">Available Now</option>
+              <option value="Available This Week">Available This Week</option>
+              <option value="Weekends Only">Weekends Only</option>
+            </select>
+            <small class="error-msg" id="skillAvailabilityError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="providerContact">Contact Info (Email / Messenger / Handle) *</label>
+            <input type="text" id="providerContact" placeholder="e.g., jhonluid@student.edu or @jhonluid">
+            <small class="error-msg" id="providerContactError"></small>
+          </div>
+
+<div class="form-group">
+            <label for="skillCompensationType">Compensation *</label>
+            <select id="skillCompensationType">
+              <option value="Free">Free / Volunteer</option>
+              <option value="Paid">Paid Rate (₱)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="skillRate">Rate Amount (₱)</label>
+            <input type="number" id="skillRate" min="1" placeholder="e.g., 150" disabled>
+            <small class="error-msg" id="skillRateError"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Post Skill Profile</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+          <p id="offerSuccessMsg" class="success-msg"></p>
+        </form>
+      </section>
+
+      <p class="form-switch">Need help instead? <a href="request.html">Post a help request</a></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AMBit — IT23C Community Skill Exchange</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
