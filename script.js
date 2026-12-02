@@ -86,6 +86,22 @@ function deleteRequest(id) {
   renderRequests();
 }
 
+// Step 2D: Skill Contact Pop-up Helper
+function openSkillModal(skill) {
+  const modal = document.getElementById("skillModal");
+  if (!modal) return;
+
+  document.getElementById("modalCategory").textContent = skill.category;
+  document.getElementById("modalTitle").textContent = skill.title;
+  document.getElementById("modalProvider").textContent = `Provider: ${skill.provider}`;
+  document.getElementById("modalDescription").textContent = skill.description;
+  document.getElementById("modalAvailability").textContent = skill.availability;
+  document.getElementById("modalCompensation").textContent = skill.compensation || "Free";
+  document.getElementById("modalContact").textContent = skill.contact;
+
+  modal.showModal();
+}
+
 // Step 2B: Display Skill & Request Cards on browse.html
 function renderSkills(skillsList) {
   const skillsGrid = document.getElementById("skillsGrid");
@@ -120,6 +136,10 @@ function renderSkills(skillsList) {
         <span class="contact-info">Contact: ${skill.contact}</span>
       </div>
     `;
+    card.addEventListener("click", function (e) {
+      if (e.target.closest(".delete-btn")) return;
+      openSkillModal(skill);
+    });
     skillsGrid.appendChild(card);
   });
 }
@@ -207,7 +227,14 @@ function initBrowsePage() {
   document.getElementById("sortFilter").addEventListener("change", filterAndSortSkills);
   document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
   document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
-
+const skillModal = document.getElementById("skillModal");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  if (skillModal && closeModalBtn) {
+    closeModalBtn.addEventListener("click", () => skillModal.close());
+    skillModal.addEventListener("click", (e) => {
+      if (e.target === skillModal) skillModal.close();
+    });
+  }
   filterAndSortSkills();
   renderRequests();
 }

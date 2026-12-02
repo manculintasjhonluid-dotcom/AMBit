@@ -99,6 +99,24 @@
     </section>
   </main>
 
+  <!-- Skill Contact Details Pop-up -->
+  <dialog id="skillModal" class="skill-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="badge" id="modalCategory"></span>
+        <button type="button" id="closeModalBtn" class="close-modal-btn" aria-label="Close pop-up">&times;</button>
+      </div>
+      <h2 id="modalTitle"></h2>
+      <p class="provider-name" id="modalProvider"></p>
+      <p class="skill-desc" id="modalDescription"></p>
+      <div class="modal-contact-box">
+        <p><strong>Availability:</strong> <span id="modalAvailability"></span></p>
+        <p><strong>Rate:</strong> <span id="modalCompensation"></span></p>
+        <p><strong>Contact Info:</strong> <span id="modalContact"></span></p>
+      </div>
+    </div>
+  </dialog>
+
   <footer>
     <p>&copy; 2026 AMBit — IT23C Community Skill Exchange</p>
   </footer>

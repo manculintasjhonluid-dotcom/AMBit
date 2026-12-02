@@ -327,6 +327,8 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
 }
 
 .request-card {
@@ -501,6 +503,49 @@ footer {
   color: var(--color-success);
   font-weight: bold;
   margin-top: 12px;
+}
+
+.skill-modal {
+  margin: auto;
+  border: none;
+  border-top: 5px solid var(--color-primary);
+  border-radius: var(--radius);
+  padding: 24px;
+  max-width: 460px;
+  width: 90%;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.skill-modal::backdrop {
+  background-color: rgba(15, 23, 42, 0.65);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.close-modal-btn {
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.modal-contact-box {
+  margin-top: 16px;
+  padding: 14px;
+  background-color: var(--tint-primary);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
 }
 
 @media (max-width: 600px) {
