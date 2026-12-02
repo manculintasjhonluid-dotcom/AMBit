@@ -1,24 +1,26 @@
 :root {
- 
-  --color-primary:   #0f766e;  /* nav logo, links, main buttons, hero background */
-  --color-primary-dark: #0b5a54; /* hover state of primary */
-  --color-accent:    #f5b83d;  /* hero buttons, highlights, "You" tag */
-  --color-seeker:    #e4572e;  /* "I Need Help" request cards */
-  --color-bg:        #f2f6f5;  /* page background */
-  --color-surface:   #ffffff;  /* cards, forms, navbar */
-  --color-text:      #17212b;  /* main text */
-  --color-muted:     #5b6b78;  /* secondary text */
-  --color-border:    #d6e0de;  /* outlines and dividers */
-  --color-error:     #c0392b;
-  --color-success:   #1d7a46;
+  /* Palette: #659287 / #88BDA4 / #B1D3B9 / #E6F2DD (Color Hunt) */
+  --color-primary:      #659287;  /* brand teal: borders, accents, logo tint */
+  --color-primary-dark: #3f6358;  /* buttons, headings, active nav (white text passes contrast) */
+  --color-primary-deep: #2b4a40;  /* hero overlay, darkest green */
+  --color-mint:         #88bda4;
+  --color-accent:       #b1d3b9;  /* "You" tag, soft highlights */
+  --color-cream:        #e6f2dd;  /* page background, hero buttons */
+  --color-seeker:       #b5573a;  /* "I Need Help" side (only non-palette color) */
+  --color-bg:           #e6f2dd;
+  --color-surface:      #ffffff;
+  --color-text:         #1e2f29;
+  --color-muted:        #50655c;
+  --color-border:       #b1d3b9;
+  --color-error:        #b3392b;
+  --color-success:      #2c6e49;
 
- 
-  --tint-primary: color-mix(in srgb, var(--color-primary) 12%, white);
+  --tint-primary: color-mix(in srgb, var(--color-primary) 18%, white);
   --tint-seeker:  color-mix(in srgb, var(--color-seeker) 14%, white);
 
-  --radius: 10px;
-  --font-heading: Georgia, "Times New Roman", serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --radius: 12px;
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 * {
@@ -44,7 +46,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-primary-dark);
   outline-offset: 2px;
 }
 
@@ -60,9 +62,9 @@ textarea:focus-visible {
 
 .logo {
   font-family: var(--font-heading);
-  font-size: 26px;
-  font-weight: bold;
-  color: var(--color-primary);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
   text-decoration: none;
 }
 
@@ -76,13 +78,13 @@ textarea:focus-visible {
 }
 
 .nav-links a:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   background-color: var(--tint-primary);
 }
 
 .nav-links a.active {
   color: #ffffff;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
 }
 
 .btn {
@@ -99,18 +101,18 @@ textarea:focus-visible {
 }
 
 .btn-primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-deep);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-primary);
-  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
 }
 
 .btn-secondary:hover {
@@ -121,7 +123,7 @@ textarea:focus-visible {
   text-align: center;
   padding: 80px 20px;
   background-color: var(--color-primary);
-  background-image: linear-gradient(rgba(11, 90, 84, 0.72), rgba(15, 23, 42, 0.82)), url("images/main.jpg");
+  background-image: linear-gradient(rgba(43, 74, 64, 0.72), rgba(30, 47, 41, 0.86)), url("images/main.jpg");
   background-size: cover;
   background-position: center;
   color: #ffffff;
@@ -143,7 +145,7 @@ textarea:focus-visible {
 .hero-description {
   font-size: 18px;
   margin-bottom: 32px;
-  color: #e3f3f1;
+  color: #e6f2dd;
 }
 
 .hero-buttons {
@@ -154,12 +156,12 @@ textarea:focus-visible {
 }
 
 .hero .btn-primary {
-  background-color: var(--color-accent);
+  background-color: var(--color-cream);
   color: var(--color-text);
 }
 
 .hero .btn-primary:hover {
-  background-color: #ffc95c;
+  background-color: #ffffff;
 }
 
 .hero .btn-secondary {
@@ -196,7 +198,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-deep);
   background-size: cover;
   background-position: center;
   border: 1px solid var(--color-border);
@@ -214,33 +216,33 @@ textarea:focus-visible {
 }
 
 .category-card p {
-  color: #e3f3f1;
+  color: #e6f2dd;
   font-size: 14px;
 }
 
 .category-card:hover {
-  border-top-color: var(--color-accent);
+  border-top-color: var(--color-cream);
   transform: translateY(-3px);
 }
 
 .cat-programming {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.85)), url("images/Programming.jpg");
+  background-image: linear-gradient(rgba(30, 47, 41, 0.40), rgba(30, 47, 41, 0.88)), url("images/Programming.jpg");
 }
 
 .cat-graphic-design {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.85)), url("images/graphicdesign.jpg");
+  background-image: linear-gradient(rgba(30, 47, 41, 0.40), rgba(30, 47, 41, 0.88)), url("images/graphicdesign.jpg");
 }
 
 .cat-video-editing {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.85)), url("images/videoediting.jpg");
+  background-image: linear-gradient(rgba(30, 47, 41, 0.40), rgba(30, 47, 41, 0.88)), url("images/videoediting.jpg");
 }
 
 .cat-writing {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.85)), url("images/writing.jpg");
+  background-image: linear-gradient(rgba(30, 47, 41, 0.40), rgba(30, 47, 41, 0.88)), url("images/writing.jpg");
 }
 
 .cat-tutoring {
-  background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.85)), url("images/turoring.jpg");
+  background-image: linear-gradient(rgba(30, 47, 41, 0.40), rgba(30, 47, 41, 0.88)), url("images/turoring.jpg");
 }
 
 footer {
@@ -262,7 +264,7 @@ footer {
 }
 
 .page-header h1 {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   margin-bottom: 6px;
 }
 
@@ -369,7 +371,7 @@ footer {
 
 .badge-request {
   background-color: var(--tint-seeker);
-  color: #a63a1a;
+  color: #8f3f27;
 }
 
 .owner-tag {
@@ -410,7 +412,7 @@ footer {
 }
 
 .availability {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   font-weight: bold;
 }
 
@@ -428,26 +430,45 @@ footer {
   color: var(--color-muted);
 }
 
-.forms-wrapper {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-  align-items: start;
-}
-
 .form-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top: 5px solid var(--color-primary);
+  border-top: 5px solid var(--color-primary-dark);
   border-radius: var(--radius);
   padding: 24px;
 }
 
-.form-card:last-child {
+.form-card-request {
   border-top-color: var(--color-seeker);
 }
 
+.form-card.form-card-request h2 {
+  color: var(--color-seeker);
+}
+
+.page-header-request h1 {
+  color: var(--color-seeker);
+}
+
+.form-page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.form-switch {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.form-switch a {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
 .form-card h2 {
+  color: var(--color-primary-dark);
   margin-bottom: 18px;
   font-size: 22px;
 }
@@ -496,7 +517,7 @@ footer {
 
 .input-error {
   border-color: var(--color-error) !important;
-  background-color: #fdf3f1;
+  background-color: #fbeeea;
 }
 
 .success-msg {
@@ -518,7 +539,7 @@ footer {
 }
 
 .skill-modal::backdrop {
-  background-color: rgba(15, 23, 42, 0.65);
+  background-color: rgba(30, 47, 41, 0.65);
 }
 
 .modal-header {
