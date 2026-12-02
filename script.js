@@ -83,7 +83,7 @@ function deleteRequest(id) {
   if (!confirm("Delete your help request?")) return;
   const updated = getRequests().filter(req => req.id !== id);
   saveRequests(updated);
-  renderRequests();
+  filterAndSortSkills();
 }
 
 // Step 2D: Skill Contact Pop-up Helper
@@ -105,18 +105,10 @@ function openSkillModal(skill) {
 // Step 2B: Display Skill & Request Cards on browse.html
 function renderSkills(skillsList) {
   const skillsGrid = document.getElementById("skillsGrid");
-  const noResults = document.getElementById("noResultsMessage");
   if (!skillsGrid) return;
 
   const currentUser = getUserId();
   skillsGrid.innerHTML = "";
-
-  if (skillsList.length === 0) {
-    noResults.style.display = "block";
-    return;
-  }
-
-  noResults.style.display = "none";
 
   skillsList.forEach(skill => {
     const isOwner = skill.ownerId === currentUser;
@@ -145,13 +137,16 @@ function renderSkills(skillsList) {
 }
 
 // Step 2C: Display "I Need Help" Request Cards
-function renderRequests() {
+function renderRequests(requestsList) {
   const requestsGrid = document.getElementById("requestsGrid");
   if (!requestsGrid) return;
 
   const currentUser = getUserId();
-  const requests = getRequests();
+  const requests = requestsList || getRequests();
   requestsGrid.innerHTML = "";
+
+  const requestsSection = document.getElementById("requestsSection");
+  if (requestsSection) requestsSection.style.display = requests.length ? "" : "none";
 
   requests.forEach(req => {
     const isOwner = req.ownerId === currentUser;
@@ -194,11 +189,30 @@ function filterAndSortSkills() {
     return matchesSearch && matchesCategory && matchesAvailability;
   });
 
+  // Requests have no availability, so they are hidden when an availability filter is active
+  let filteredRequests = getRequests().filter(req => {
+    const matchesSearch =
+      req.title.toLowerCase().includes(query) ||
+      req.description.toLowerCase().includes(query) ||
+      req.seeker.toLowerCase().includes(query);
+    const matchesCategory = category === "all" || req.category === category;
+    const matchesAvailability = availability === "all";
+
+    return matchesSearch && matchesCategory && matchesAvailability;
+  });
+
   if (sortBy === "az") {
     filtered.sort((a, b) => a.title.localeCompare(b.title));
+    filteredRequests.sort((a, b) => a.title.localeCompare(b.title));
   }
 
   renderSkills(filtered);
+  renderRequests(filteredRequests);
+
+  const noResults = document.getElementById("noResultsMessage");
+  if (noResults) {
+    noResults.style.display = filtered.length === 0 && filteredRequests.length === 0 ? "block" : "none";
+  }
 }
 
 // Step 3B: Initialize Browse Page Controls & URL Category Links
@@ -236,7 +250,6 @@ const skillModal = document.getElementById("skillModal");
     });
   }
   filterAndSortSkills();
-  renderRequests();
 }
 
 initBrowsePage();
