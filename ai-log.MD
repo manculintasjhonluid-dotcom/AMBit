@@ -47,3 +47,40 @@ This document records how AI pair-programming was used to plan, structure, style
   * Built `setupCompensationToggle()` and `validateCompensation()` in `script.js` to dynamically unlock the amount box when `"Paid"` is selected and require a positive number greater than `0` before saving to `localStorage`.
   * Updated `defaultSkills`, `defaultRequests`, `offerForm`, `requestForm`, `renderSkills()`, and `renderRequests()` so both skill offers and **"I Need Help"** requests store and display a `.comp-tag` (`"Free"` or `"₱..."`) on `browse.html`, and updated `README.md` with the new feature.
 * **Key Takeaway:** Keeping helper functions like `setupCompensationToggle()` in the top-level scope rather than nested inside another function ensures event listeners attach immediately on page load, and matching exact quotation syntax in Git (`git commit -m "..."`) avoids terminal continuation prompts.
+
+## Session 8: Help Requests in Search & Filters (`script.js`, `browse.html`)
+* **Goal:** Make the search box, category filter, and A–Z sort work on "I Need Help" requests too, not only on offered skills.
+* **What I Did:** 
+  * Extended `filterAndSortSkills()` to build a second filtered list from `getRequests()`, matching the search text against each request's title, description, and seeker name.
+  * Changed `renderRequests()` to accept an optional filtered list, and gave the requests section an `id="requestsSection"` so it hides when no requests match.
+  * Moved the empty-state toggle into `filterAndSortSkills()` so "No matching skills or help requests found." only shows when both lists are empty, and made `deleteRequest()` re-run the filters so the current search stays applied.
+  * Decided that choosing an availability filter hides requests, because requests have no availability field.
+* **Key Takeaway:** Having one function decide what is shown, and calling it after every change (search, filter, reset, delete), keeps the page consistent and avoids duplicated rendering code.
+## Session 9: Separate Offer and Request Pages (`offer.html`, `request.html`, `index.html`, `browse.html`)
+* **Goal:** Address my instructor's feedback that having the "Offer a Skill" and "I Need Help" forms together on one page was confusing.
+* **What I Did:** 
+  * Split `profile.html` into `offer.html` and `request.html`, one form per page, and removed `profile.html` from the repository.
+  * Updated the navigation on every page to Home / Browse Skills / Offer a Skill / Request Help, and added a "Request Help" button to the home page hero.
+  * Added a small link under each form ("Need help instead?" / "Want to help others?") so someone on the wrong page can switch easily.
+  * Added a `.form-card-request` modifier and a centered `.form-page` layout in `style.css`.
+* **Key Takeaway:** Because `script.js` already used guard clauses, it worked on the new pages with no changes. Separating the forms also made each page's purpose clearer. (Sessions 2 and 7 refer to `profile.html`, which this session replaced.)
+## Session 10: Green Color Palette & Typography (`style.css`, all HTML pages)
+* **Goal:** Restyle the whole site using a Color Hunt palette (`#659287`, `#88BDA4`, `#B1D3B9`, `#E6F2DD`) and fonts that suit it.
+* **What I Did:** 
+  * Rewrote the `:root` CSS variables with the palette, and replaced the hard-coded hero, overlay, and modal colors so the whole site follows it.
+  * Added darker green shades for buttons, headings, and the hero overlay, since white text on the palette's mid-teal was low contrast, and kept one terracotta accent for request posts so they stand apart from offers.
+  * Chose **Fraunces** for headings and **DM Sans** for body text, loaded with Google Fonts links in every page's `<head>`, with Georgia and system fonts as fallbacks.
+  * Fixed a CSS specificity problem by using `.form-card.form-card-request h2`, because a later `.form-card h2` rule was overriding the request heading color.
+* **Key Takeaway:** Defining colors once as CSS variables made a full restyle quick, but a palette also has to be checked for text contrast, and a later rule with equal specificity overrides an earlier one.
+## Session 11: README Rewrite with User Stories & Acceptance Criteria (`README.MD`)
+* **Goal:** Make the README meet the project criteria: a clear problem, users, main feature, and pages, plus 3–5 user stories with IDs and 2–3 testable acceptance criteria each, including a "what if it goes wrong" case.
+* **What I Did:** 
+  * Wrote five user stories (US-01 to US-05) covering browse/filter, offering a skill, requesting help, viewing contact details, and deleting my own post.
+  * Wrote acceptance criteria in Given/When/Then style based on what the code actually does, and marked at least one failure case per story (empty results, blank fields, invalid paid amount, cancelled delete).
+  * Added a pages table, an updated file structure, how-to-run steps, and a Known Limitations note about `localStorage` and the lack of a backend.
+* **Key Takeaway:** Writing acceptance criteria from the real behavior of the app made them easy to test, and it exposed a gap: a request's budget is saved but not yet shown on its card.
+## Session 12: Study Guide & Presentation Prep
+* **Goal:** Prepare to explain the project's features, code, and design decisions during the presentation.
+* **What I Did:** Created a study guide covering the project's features, a function-by-function walkthrough of `script.js`, HTML and CSS concepts, design choices, the Git workflow, known limitations, likely questions with answers, and a self-test checklist. Updated this log.
+* **Key Takeaway:** Tracing the full flow in `script.js` from clicking "Post Skill Profile" to seeing the card on Browse is the best way to check that I understand my own code.
+ <!-- Git update test -->
